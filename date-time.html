@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pick Our Date 💖</title>
+  <link rel="stylesheet" href="date-time.css">
+</head>
+<body>
+
+  <div class="wrap">
+
+    <div class="calendarCard">
+      <div class="calHeader">
+        <div class="corner left">💘</div>
+        <div class="titleBlock">
+          <div class="monthTitle" id="monthTitle">February</div>
+        </div>
+        <div class="corner right">💘</div>
+      </div>
+
+      <div class="dow">
+        <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="yearFooter">♥ <span id="yearText">2026</span> ♥</div>
+    </div>
+
+    <div class="pickCard">
+      <div class="pickTitle">Pick a time ⏰</div>
+
+      <div class="pickedLine">
+        Selected day:
+        <span class="pickedValue" id="pickedDateText">None</span>
+      </div>
+
+      <div class="timeRow">
+        <label class="timeLabel" for="timePick">Time</label>
+        <input id="timePick" type="time" />
+      </div>
+
+      <button class="confirmBtn" id="confirmBtn" disabled>Confirm 💘</button>
+
+      <div class="confirmBox" id="confirmBox">
+        <div class="confirmHeadline">It’s a date! 💞</div>
+        <div class="confirmText" id="confirmText"></div>
+      </div>
+
+      <div class="actions">
+        <button class="ghostBtn" id="backBtn">← Back</button>
+        <button class="ghostBtn" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="date-time.js"></script>
+</body>
+</html>

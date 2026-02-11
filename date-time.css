@@ -1,0 +1,285 @@
+:root{
+  --bg: #f9dfe3;         /* soft pink */
+  --accent: #ff3b5e;     /* red-pink text */
+  --accent2: #ff2a52;
+  --tile: #ffffff;
+  --tile2: #fff6f7;
+  --shadow: 0 14px 40px rgba(0,0,0,.12);
+  --radius: 18px;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: radial-gradient(circle at 20% 20%, #ffffff80, transparent 40%),
+              radial-gradient(circle at 80% 30%, #ffffff70, transparent 45%),
+              var(--bg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:#222;
+  padding: 18px;
+}
+
+.wrap{
+  width: min(980px, 98vw);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 900px){
+  .wrap{ grid-template-columns: 1fr; }
+}
+
+.calendarCard{
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 18px 18px 16px;
+}
+
+.calHeader{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  padding: 8px 6px 6px;
+}
+
+.corner{
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.65);
+  border: 1px solid rgba(0,0,0,.05);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size: 22px;
+}
+
+.monthTitle{
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(255,255,255,.75);
+  margin: 0 10px;
+  text-align:center;
+}
+
+.dow{
+  display:grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.dow > div{
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(0,0,0,.05);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align:center;
+  font-weight: 900;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: .06em;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.day{
+  position: relative;
+  height: 64px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 8px 18px rgba(0,0,0,.06);
+  padding: 10px 10px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+.day:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px rgba(0,0,0,.10);
+}
+
+.day.empty{
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  cursor: default;
+}
+
+.num{
+  font-weight: 900;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.note{
+  position:absolute;
+  right: 10px;
+  bottom: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+  opacity: .95;
+  white-space: nowrap;
+}
+
+.day.selected{
+  background: linear-gradient(180deg, #fff, var(--tile2));
+  outline: 3px solid rgba(255,59,94,.35);
+}
+
+.day.selected .num{
+  color: var(--accent2);
+}
+
+.yearFooter{
+  margin-top: 12px;
+  text-align:center;
+  color: var(--accent);
+  font-weight: 900;
+  letter-spacing: .08em;
+  font-size: 20px;
+}
+
+/* Right side: time picker */
+.pickCard{
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.pickTitle{
+  font-weight: 1000;
+  color: var(--accent);
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.pickedLine{
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 16px;
+  padding: 12px;
+  font-weight: 700;
+}
+
+.pickedValue{
+  color: var(--accent);
+  font-weight: 1000;
+  margin-left: 6px;
+}
+
+.timeRow{
+  margin-top: 12px;
+  display:flex;
+  gap: 10px;
+  align-items:center;
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.timeLabel{
+  font-weight: 900;
+  color: #333;
+  width: 46px;
+}
+
+#timePick{
+  flex:1;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,.12);
+  padding: 10px 10px;
+  font-size: 16px;
+  background: #fff;
+  outline: none;
+}
+
+.confirmBtn{
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 1000;
+  font-size: 16px;
+  color: #fff;
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+  box-shadow: 0 10px 22px rgba(255,59,94,.25);
+  transition: transform .14s ease;
+}
+
+.confirmBtn:disabled{
+  opacity: .55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.confirmBtn:not(:disabled):hover{
+  transform: translateY(-1px);
+}
+
+.confirmBox{
+  display:none;
+  margin-top: 12px;
+  background: rgba(255,255,255,.82);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 18px;
+  padding: 12px;
+}
+
+.confirmHeadline{
+  font-weight: 1000;
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.confirmText{
+  margin-top: 6px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.actions{
+  margin-top: 12px;
+  display:flex;
+  gap: 10px;
+  justify-content:center;
+  flex-wrap: wrap;
+}
+
+.ghostBtn{
+  background: rgba(255,255,255,.85);
+  border: 1px solid rgba(0,0,0,.10);
+  border-radius: 999px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 900;
+}

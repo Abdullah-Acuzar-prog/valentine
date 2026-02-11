@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Choose Our Date Activities 💖</title>
+  <link rel="stylesheet" href="activities.css">
+</head>
+<body>
+
+  <main class="container">
+    <div class="header">
+      <div class="badge">💞 Step 2</div>
+      <h1>What should we do? 🎀</h1>
+      <p class="sub">
+        Tap the blocks to select multiple activities, then hit confirm.
+      </p>
+    </div>
+
+    <section class="grid" id="activityGrid"></section>
+
+    <div class="actions">
+      <button class="ghostBtn" id="backBtn">← Back</button>
+      <button class="confirmBtn" id="confirmBtn" disabled>Confirm 💘</button>
+    </div>
+  </main>
+
+  <!-- Popup Modal -->
+  <div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="emoji">💖💖💖</div>
+    <h2 class="modalTitle">Our Date Plan ✨</h2>
+
+    <div class="summary">
+      <div class="row">
+        <span class="label">Date:</span>
+        <span class="value" id="summaryDate">—</span>
+      </div>
+
+      <div class="row">
+        <span class="label">Time:</span>
+        <span class="value" id="summaryTime">—</span>
+      </div>
+
+      <div class="row">
+        <span class="label">Activities:</span>
+        <span class="value" id="summaryActivities">—</span>
+      </div>
+    </div>
+
+    <div class="loveMessage">
+      <p>
+        I’m already counting down the days until this moment.  
+        No matter what we do as long as I’m with you, it’s going to be my favorite memory. 💕
+      </p>
+
+      <p>
+        Thank you for choosing this day with me.  
+        I promise to make it special, warm, and full of smiles. 💖
+      </p>
+
+      <p>
+        I LOVE YOU SO MUCH my Love and thank you for showing and making me fill that 
+        I can still be loved.🥰 Thank you for entrusting me with your heart 
+        I promise to keep it safe and take care of it gently and full of love💖
+      </p>
+
+      <p>
+        Once again I Love You so Much, My Love so Sweet. Cutiee Piee. HoneyBunch. Sugar Pie. 😘💖
+      </p>
+    </div>
+
+    <button class="closeBtn" id="closeBtn">Close</button>
+    <div class="mini">Screenshot this and send it to me 😄</div>
+  </div>
+</div>
+
+  <script src="activities.js"></script>
+</body>
+</html>
